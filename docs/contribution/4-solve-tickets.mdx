@@ -6,6 +6,8 @@ import TabItem from "@theme/TabItem";
 
 # 🔨 Solve Tickets
 
+Making your first contribution? Follow the [Contribution Guidelines](/docs/contribution/contribution-guidelines) for the fork workflow, commit checklist, and PR checklist.
+
 Feedback and a healthy discussion culture are essential to any collaboration.
 
 To create an easy and fast entry into our IaD world, we want to foster and moderate this feedback by **providing templates to raise bugs and feature requests in a consistent process across all components**, making it easier for contributors to participate in various projects.
@@ -74,12 +76,12 @@ Due to different access rights, to be a reviewer who can approve PRs you need to
 
 ### Contribute as creator
 
-For additional rights to **open PRs and branches**, you need to be a contributor. If you don't have it feel free to create a fork of the repository and open PRs from there. If you are interested in becoming a contributor, please get in touch with us.
+**You do not need organization membership or repository write access to open a PR.** Create a fork and submit your changes from a feature branch in your fork. See the [Contribution Guidelines](/docs/contribution/contribution-guidelines) for the complete workflow.
 
-1. Ensure you are a contributor to the repository you want to contribute to (if not, create a fork and open PRs from there)
-2. Create a new branch from `main`, e.g. `feat/addNewResourceXYZ`
+1. Fork the repository you want to contribute to and clone your fork
+2. Create a new branch from the original repository's latest `main`, e.g. `feat/addNewResourceXYZ`
 3. Work on your contribution and get in touch with us if you need support
-4. After finalizing your contribution, create a `pull request` against `main`
+4. After finalizing your contribution, push to your fork and create a `pull request` against the original repository's `main`
 5. In the pull request, document your changes including:
     - Reason for the contribution or change
     - Description of the feature and the use cases / solved requirements
@@ -131,16 +133,16 @@ To keep discussions around providers, helpers, and other artifacts searchable an
 ## Bug fix
 If you want to **directly contribute a fix for a bug**, please follow the steps below:
 
-1. Assign the bug to yourself to indicate that you are working on it
-2. Move the issue to **"In Progress"** in the project board
-3. **Create a new branch** from `main`, e.g. `fix/issue-123-description`
+1. Comment on the bug to say you would like to work on it and ask a maintainer to assign it to you
+2. Ask a maintainer to move the issue to **"In Progress"** in the project board if applicable
+3. **Create a new branch in your fork** from the original repository's latest `main`, e.g. `fix/issue-123-description`
 4. Do the important work on your fix 🔧
-5. After finalizing your fix, create a `pull request` against `main`
+5. After finalizing your fix, push to your fork and create a `pull request` against the original repository's `main`
 6. In the pull request, document your changes including:
     - Reason for the contribution or change
     - Description of the fix and the use cases / solved requirements
     - Suitable reviewers for your change (feel free to reach out to us if you need help)
     - A reference to the original bug issue
 6. Check that your contribution meets the [**Definition of Done**](/docs/contribution/code-release-publish#definition-of-done) and that all tests are **passing**
-7. [Create a release candidate](/docs/contribution/code-release-publish#build-release-candidate)
+7. Ask a maintainer to [create a release candidate](/docs/contribution/code-release-publish#build-release-candidate) if needed
 8. Get in contact with the issue reporter to validate your fix 💬
