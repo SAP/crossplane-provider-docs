@@ -117,6 +117,8 @@ npm run serve
 
 ## Support, Feedback, Contributing
 
+Making your first contribution? Start with the [step-by-step contribution guide](https://sap.github.io/crossplane-provider-docs/docs/contribution/contribution-guidelines) for the fork workflow and interactive checklists.
+
 This project is open to feature requests/suggestions, bug reports etc. via [GitHub issues](https://github.com/SAP/crossplane-provider-docs/issues). Contribution and feedback are encouraged and always welcome. For more information about how to contribute, the project structure, as well as additional contribution information, see our [Contribution Guidelines](CONTRIBUTING.md).
 
 ## Security / Disclosure

@@ -1,0 +1,147 @@
+---
+sidebar_position: 1
+id: contribution-guidelines
+---
+
+import Checklist from '@site/src/components/Checklist';
+import CodeBlock from '@theme/CodeBlock';
+
+# Contribution Guidelines
+
+**Anyone is invited to contribute to the SAP Crossplane providers and their shared documentation.** You do not need organization membership to open a pull request from a fork.
+
+This page walks you through the essential steps to become an active contributor. The repository's [CONTRIBUTING.md](https://github.com/SAP/crossplane-provider-docs/blob/main/CONTRIBUTING.md) remains the source of truth for this documentation project. For provider code, follow that provider's own `README` and `CONTRIBUTING.md`.
+
+## 1. Let's improve together
+
+### Features, fixes, and documentation
+
+Before implementing a change, open an issue in the relevant repository, describe the problem or improvement, and say you would like to work on it. Wait for maintainer feedback and claim an existing issue by commenting to avoid duplicate work.
+
+Find provider repositories, issue trackers, and guidance on reporting bugs in [Solve Tickets](/docs/contribution/solve-tickets).
+
+Provider-specific documentation belongs in the provider repository's `docs/` directory. Shared guides and site components belong in [crossplane-provider-docs](https://github.com/SAP/crossplane-provider-docs).
+
+### Code of conduct and licensing
+
+Follow the [SAP Open Source Code of Conduct](https://github.com/SAP/.github/blob/main/CODE_OF_CONDUCT.md) and contribute under the [Apache 2.0 License](https://github.com/SAP/crossplane-provider-docs/blob/main/LICENSE).
+
+Using AI-generated code or content? Read the [SAP AI contribution guidelines](https://github.com/SAP/.github/blob/main/CONTRIBUTING_USING_GENAI.md) first.
+
+## 2. Fork and create a feature branch
+
+Use a fork to contribute without needing write access to the original repository.
+
+1. [Fork the repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo) you want to change.
+2. Clone your fork, add the original repository as `upstream`, and create a feature branch from the latest `main`.
+
+```sh title="Example: contribute to the shared documentation"
+git clone --recurse-submodules https://github.com/YOUR-USERNAME/crossplane-provider-docs.git
+cd crossplane-provider-docs
+git remote add upstream https://github.com/SAP/crossplane-provider-docs.git
+git fetch upstream
+git switch -c docs/clarify-setup upstream/main
+git submodule update --init --recursive
+```
+
+3. Make your changes and run the repository's checks.
+4. Push the feature branch to your fork, then [open a PR to the original repository](#4-open-a-pull-request-from-your-fork).
+
+For a provider contribution, replace the repository name and follow its documented setup instructions.
+
+## 3. Prepare your commits
+
+<Checklist
+  title="Commit checklist"
+  items={[
+    {
+      id: 'dco',
+      title: 'Add a DCO sign-off to every commit',
+      description: <>
+        <p>Configure Git with your real name and an email linked to your GitHub account:</p>
+        <CodeBlock language="sh">{'git config user.name "Your Full Name"\ngit config user.email "your.email@example.com"'}</CodeBlock>
+        Use <code>git commit -s</code> to certify your right to contribute under the <a href="https://developercertificate.org/">Developer Certificate of Origin</a>.
+      </>,
+    },
+    {
+      id: 'signature',
+      title: 'Set up verified commit signing (recommended)',
+      description: <>
+        <a href="https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits">Set up GPG or SSH commit signing</a> and register the key with GitHub.
+        Use <code>git commit -S</code> and check that GitHub shows the commit as <strong>Verified</strong>.
+        A cryptographic signature is separate from the DCO sign-off; check the target repository for any additional signing requirements.
+      </>,
+    },
+    {
+      id: 'message',
+      title: 'Use a clear, conventional commit message (recommended)',
+      description: <>
+        <CodeBlock>{'docs: clarify setup\nfix: handle missing configuration\nfeat: add a new managed resource\ntest: cover invalid configuration'}</CodeBlock>
+        Follow the target repository's conventions. See the <a href="https://www.conventionalcommits.org/en/v1.0.0/#summary">Conventional Commits summary</a>.
+      </>,
+    },
+  ]}
+/>
+
+```sh title="Example with DCO sign-off and cryptographic signing"
+git commit -s -S -m "docs: clarify setup"
+```
+
+## 4. Open a pull request from your fork
+
+<Checklist
+  title="PR checklist"
+  items={[
+    {
+      id: 'tests',
+      title: 'Run the repository checks locally',
+      expandable: true,
+      description: <>
+        <p>For this documentation site, run the same build as <a href="https://github.com/SAP/crossplane-provider-docs/blob/main/.github/workflows/test-build.yaml">the Test build workflow</a>:</p>
+        <CodeBlock language="sh">{'git submodule update --init --recursive\nnpm ci\nnpm run build'}</CodeBlock>
+        <p>Use <code>npm start</code> to preview your changes, including light and dark mode and narrow screens.</p>
+        For provider code, run that repository's documented tests and check the <a href="/docs/contribution/code-release-publish#definition-of-done">Definition of Done</a>. Ask a maintainer to create a release candidate when needed.
+      </>,
+    },
+    {
+      id: 'open-pr',
+      title: 'Push to your fork and open a pull request',
+      description: <>
+        <CodeBlock language="sh">{'git push -u origin docs/clarify-setup'}</CodeBlock>
+        <a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork">Open a PR from your fork</a>. Choose the original repository as the <strong>base repository</strong>, <code>main</code> as the base branch, and your fork's feature branch as the compare branch.
+      </>,
+    },
+    {
+      id: 'description',
+      title: 'Explain the change and link the issue',
+      description: <>Describe what changed, why, and how you tested it. Link the issue and highlight any breaking changes or migration steps.</>,
+    },
+    {
+      id: 'commits',
+      title: 'Check every commit',
+      description: <>Ensure every commit includes its DCO sign-off and follows the target repository's commit requirements.</>,
+    },
+    {
+      id: 'checks',
+      title: 'Get all required checks green',
+      description: <>Wait for GitHub Actions and fix failing checks. This site's <strong>Test build</strong> checks the Docusaurus build, including links and MDX. Follow any additional checks shown on your PR.</>,
+    },
+    {
+      id: 'review',
+      title: 'Address feedback and get maintainer approval',
+      description: <>Respond to review feedback and request another review when ready. Maintainers handle merging and provider releases.</>,
+    },
+  ]}
+/>
+
+:::warning Waiting for workflow approval?
+
+GitHub may require a maintainer to approve workflow runs from a fork, especially for first-time contributors. If your checks are waiting for approval, ask a maintainer in a PR comment. Do not request repository write access just to run checks.
+
+:::
+
+## Need help or additional access?
+
+**You do not need organization or team membership to contribute through a fork.** Ask questions on the relevant issue or PR, or start a discussion in the target repository where available.
+
+For review permissions, administration, or release tasks, reach out to the repository maintainers. These responsibilities are separate from submitting a contribution.

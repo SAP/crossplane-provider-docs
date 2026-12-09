@@ -101,7 +101,7 @@ const config = {
             label: 'CloudFoundry',
           },
           {
-            to: '/docs/get-started/understand-providers',
+            to: '/docs/contribution/contribution-guidelines',
             position: 'left',
             label: 'Contribute',
           },
@@ -140,7 +140,7 @@ const config = {
             items: [
               {
                 label: 'Contribution',
-                to: '/docs/get-started/understand-providers',
+                to: '/docs/contribution/contribution-guidelines',
               },
               {
                 label: 'crossplane-provider-btp',

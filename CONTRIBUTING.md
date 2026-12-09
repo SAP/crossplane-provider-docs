@@ -1,5 +1,7 @@
 # Contributing
 
+For a practical fork workflow and interactive commit and PR checklists, see the [Contribution Guidelines](https://sap.github.io/crossplane-provider-docs/docs/contribution/contribution-guidelines).
+
 ## Code of Conduct
 
 All members of the project community must abide by the [SAP Open Source Code of Conduct](https://github.com/SAP/.github/blob/main/CODE_OF_CONDUCT.md).
