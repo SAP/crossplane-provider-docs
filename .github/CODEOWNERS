@@ -1,12 +1,13 @@
-# Admin review for files that control CI, builds and publishing. Everything else needs a
+# Admin review for files that control CI, builds, publishing and licensing. Everything else needs a
 # crossplane-provider-docs-team review (ruleset Docs merge requirements).
 # Named users, not @SAP/crossplane-provider-docs-admin: code owners need Write, and the admin
 # team has admin-ondemand only. Keep in sync with that team's members.
-/.github/CODEOWNERS     @mpechkurov @n-losse @sdischer-sap @xdj2e9
-/.github/workflows/     @mpechkurov @n-losse @sdischer-sap @xdj2e9
-/.github/actions/       @mpechkurov @n-losse @sdischer-sap @xdj2e9
+/.github/               @mpechkurov @n-losse @sdischer-sap @xdj2e9
 /.gitmodules            @mpechkurov @n-losse @sdischer-sap @xdj2e9
 /package.json           @mpechkurov @n-losse @sdischer-sap @xdj2e9
 /package-lock.json      @mpechkurov @n-losse @sdischer-sap @xdj2e9
 /docusaurus.config.js   @mpechkurov @n-losse @sdischer-sap @xdj2e9
 /sidebars.js            @mpechkurov @n-losse @sdischer-sap @xdj2e9
+/LICENSE                @mpechkurov @n-losse @sdischer-sap @xdj2e9
+/LICENSES/              @mpechkurov @n-losse @sdischer-sap @xdj2e9
+/REUSE.toml             @mpechkurov @n-losse @sdischer-sap @xdj2e9
