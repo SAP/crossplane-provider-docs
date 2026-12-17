@@ -1,6 +1,6 @@
 # Contributing
 
-For a practical fork workflow and interactive commit and PR checklists, see the [Contribution Guidelines](https://sap.github.io/crossplane-provider-docs/docs/contribution/contribution-guidelines).
+The contribution model for all provider repositories and this one is described in the [Contribution Guidelines](https://sap.github.io/crossplane-provider-docs/docs/contribution/contribution-guidelines).
 
 ## Code of Conduct
 

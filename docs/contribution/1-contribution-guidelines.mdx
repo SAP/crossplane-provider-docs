@@ -3,147 +3,44 @@ sidebar_position: 1
 id: contribution-guidelines
 ---
 
-import Checklist from '@site/src/components/Checklist';
-import CodeBlock from '@theme/CodeBlock';
-
 # Contribution Guidelines
 
-**Anyone is invited to contribute to the SAP Crossplane providers and their shared documentation.** Everyone uses a fork, including provider developers and repository admins.
+Anyone can contribute to the SAP Crossplane providers and this documentation. These rules apply to every provider repository and to [crossplane-provider-docs](https://github.com/SAP/crossplane-provider-docs). The `CONTRIBUTING.md` of each repository adds only what is specific to it, for example E2E credentials, local test setup and maintenance branches.
 
-This page walks you through the essential steps to become an active contributor. The repository's [CONTRIBUTING.md](https://github.com/SAP/crossplane-provider-docs/blob/main/CONTRIBUTING.md) remains the source of truth for this documentation project. For provider code, follow that provider's own `README` and `CONTRIBUTING.md`.
+## Before you start
 
-## 1. Let's improve together
+Open or claim an issue in the relevant repository before you start, so work is not done twice. See [Solve Tickets](./4-solve-tickets.mdx).
 
-### Features, fixes, and documentation
+Follow the [SAP Open Source Code of Conduct](https://github.com/SAP/.github/blob/main/CODE_OF_CONDUCT.md) and, if you use AI tools, the [guidelines on AI-generated code](https://github.com/SAP/.github/blob/main/CONTRIBUTING_USING_GENAI.md). On your first pull request, a bot asks you to accept the [Developer Certificate of Origin](https://developercertificate.org/).
 
-Before implementing a change, open an issue in the relevant repository, describe the problem or improvement, and say you would like to work on it. Wait for feedback from a maintainer and claim an existing issue by commenting to avoid duplicate work.
+Provider documentation lives in the `docs/` directory of each provider repository. This site pulls it in as Git submodules, so change it there. Shared guides and site code belong in this repository.
 
-Find provider repositories, issue trackers, and guidance on reporting bugs in [Solve Tickets](/docs/contribution/solve-tickets).
+## Roles
 
-Provider-specific documentation belongs in the provider repository's `docs/` directory. Shared guides and site components belong in [crossplane-provider-docs](https://github.com/SAP/crossplane-provider-docs).
+Contributors open pull requests from their forks. Anyone can contribute.
 
-### Code of conduct and licensing
+Provider developers maintain a repository. They review and merge pull requests, approve E2E runs and publish releases.
 
-Follow the [SAP Open Source Code of Conduct](https://github.com/SAP/.github/blob/main/CODE_OF_CONDUCT.md) and contribute under the [Apache 2.0 License](https://github.com/SAP/crossplane-provider-docs/blob/main/LICENSE).
+Repository admins are provider developers who also review the CI, build and licensing files listed in the repository's `CODEOWNERS` and approve releases.
 
-Using AI-generated code or content? Read the [SAP AI contribution guidelines](https://github.com/SAP/.github/blob/main/CONTRIBUTING_USING_GENAI.md) first.
+## Fork and open a pull request
 
-## 2. Fork and create a feature branch
+Everyone uses a fork, including provider developers and repository admins. The original repository blocks new branches, except protected maintenance branches (`release/*`) and branches created by automation.
 
-Feature branches live in your fork. The original repository blocks new branches.
+[Fork the repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo), create a branch from the latest `main`, push it to your fork and [open a pull request from the fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) against `main`. Describe what changed and why, and link the issue. Run the checks described in the repository's `README.md` before you push.
 
-1. [Fork the repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo) you want to change.
-2. Clone your fork, add the original repository as `upstream`, and create a feature branch from the latest `main`.
+GitHub may hold workflow runs of first-time contributors until a provider developer approves them. If your checks wait, ask in a PR comment.
 
-```sh title="Example: contribute to the shared documentation"
-git clone --recurse-submodules https://github.com/YOUR-USERNAME/crossplane-provider-docs.git
-cd crossplane-provider-docs
-git remote add upstream https://github.com/SAP/crossplane-provider-docs.git
-git fetch upstream
-git switch -c docs/clarify-setup upstream/main
-git submodule update --init --recursive
-```
+## E2E tests
 
-3. Make your changes and run the repository's checks.
-4. Push the feature branch to your fork, then [open a PR to the original repository](#4-open-a-pull-request-from-your-fork).
+PRs that change only Markdown or MDX files skip E2E. For other changes, a provider developer reviews the code at the commit SHA shown in GitHub Actions and then approves the `pr-e2e-approval` environment. E2E then runs with the provider's test credentials for exactly that commit. Each new push needs a new approval.
 
-For a provider contribution, replace the repository name and follow its documented setup instructions.
+Contributors can't run CI E2E with their own credentials. To run E2E locally, follow the provider's `README.md`.
 
-## 3. Prepare your commits
+## Reviews and merge
 
-<Checklist
-  title="Commit checklist"
-  items={[
-    {
-      id: 'dco',
-      title: 'Add a DCO sign-off to every commit',
-      description: <>
-        <p>Configure Git with your real name and an email linked to your GitHub account:</p>
-        <CodeBlock language="sh">{'git config user.name "Your Full Name"\ngit config user.email "your.email@example.com"'}</CodeBlock>
-        Use <code>git commit -s</code> to certify your right to contribute under the <a href="https://developercertificate.org/">Developer Certificate of Origin</a>.
-      </>,
-    },
-    {
-      id: 'signature',
-      title: 'Set up verified commit signing (recommended)',
-      description: <>
-        <a href="https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits">Set up GPG or SSH commit signing</a> and register the key with GitHub.
-        Use <code>git commit -S</code> and check that GitHub shows the commit as <strong>Verified</strong>.
-        A cryptographic signature is separate from the DCO sign-off; check the target repository for any additional signing requirements.
-      </>,
-    },
-    {
-      id: 'message',
-      title: 'Use a clear, conventional commit message (recommended)',
-      description: <>
-        <CodeBlock>{'docs: clarify setup\nfix: handle missing configuration\nfeat: add a new managed resource\ntest: cover invalid configuration'}</CodeBlock>
-        Follow the target repository's conventions. See the <a href="https://www.conventionalcommits.org/en/v1.0.0/#summary">Conventional Commits summary</a>.
-      </>,
-    },
-  ]}
-/>
+A provider developer merges once the branch is up to date with `main`, the required checks pass, the required reviews are in and all review conversations are resolved. The latest push needs approval from someone other than the person who pushed it, and a new push dismisses earlier approvals. Changes to files listed in `CODEOWNERS` also need a repository admin's review. Pull requests are squash-merged.
 
-```sh title="Example with DCO sign-off and cryptographic signing"
-git commit -s -S -m "docs: clarify setup"
-```
+## Releases
 
-## 4. Open a pull request from your fork
-
-<Checklist
-  title="PR checklist"
-  items={[
-    {
-      id: 'tests',
-      title: 'Run the repository checks locally',
-      expandable: true,
-      description: <>
-        <p>For this documentation site, run the same build as <a href="https://github.com/SAP/crossplane-provider-docs/blob/main/.github/workflows/test-build.yaml">the Test build workflow</a>:</p>
-        <CodeBlock language="sh">{'git submodule update --init --recursive\nnpm ci\nnpm run build'}</CodeBlock>
-        <p>Use <code>npm start</code> to preview your changes, including light and dark mode and narrow screens.</p>
-        For provider code, run that repository's documented tests and check the <a href="/docs/contribution/code-release-publish#definition-of-done">Definition of Done</a>.
-      </>,
-    },
-    {
-      id: 'open-pr',
-      title: 'Push to your fork and open a pull request',
-      description: <>
-        <CodeBlock language="sh">{'git push -u origin docs/clarify-setup'}</CodeBlock>
-        <a href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork">Open a PR from your fork</a>. Choose the original repository as the <strong>base repository</strong>, <code>main</code> as the base branch, and your fork's feature branch as the compare branch.
-      </>,
-    },
-    {
-      id: 'description',
-      title: 'Explain the change and link the issue',
-      description: <>Describe what changed, why, and how you tested it. Link the issue and highlight any breaking changes or migration steps.</>,
-    },
-    {
-      id: 'commits',
-      title: 'Check every commit',
-      description: <>Ensure every commit includes its DCO sign-off and follows the target repository's commit requirements.</>,
-    },
-    {
-      id: 'checks',
-      title: 'Get all required checks green',
-      description: <>Wait for GitHub Actions and fix failing checks. This site's <strong>Test build</strong> checks the Docusaurus build, including links and MDX. Follow any additional checks shown on your PR.</>,
-    },
-    {
-      id: 'review',
-      title: 'Address feedback and get approval',
-      description: <>Respond to review feedback and request another review when ready. A provider developer merges once the requirements in the repository's <code>CONTRIBUTING.md</code> are met.</>,
-    },
-  ]}
-/>
-
-:::warning Waiting for workflow approval?
-
-GitHub may require a provider developer to approve workflow runs from a fork, especially for first-time contributors. If your checks are waiting for approval, ask in a PR comment.
-
-In provider repositories, E2E tests run only after a provider developer approves `pr-e2e-approval` for your latest commit. Each new push needs a new approval. PRs that change only Markdown or MDX files skip E2E. Do not request repository write access just to run checks.
-
-:::
-
-## Need help or additional access?
-
-**You do not need organization or team membership to contribute through a fork.** Ask questions on the relevant issue or PR, or start a discussion in the target repository where available.
-
-For review permissions, administration, or release tasks, reach out to the provider developers. These responsibilities are separate from submitting a contribution.
+Release candidates and releases run only from `main` or a protected maintenance branch, so your change has to be merged first. A repository admin other than the requester approves the `release` environment before anything is published. See [Build, Release & Publish](./5-code-release-publish.mdx).
