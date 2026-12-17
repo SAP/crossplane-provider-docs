@@ -72,11 +72,11 @@ If you are interested in contributing, please check out the respective repositor
 
 ### Contribute as reviewer
 We like to develop software that truly solves the problems of our users. To ensure this, we need your feedback on our work. That means everyone is welcome to comment on open PRs and issues, give feedback, and share their opinion.
-Due to different access rights, to be a reviewer who can approve PRs you need to be a member of this repository's team. If you are interested in becoming a reviewer, please get in touch with us.
+Due to different access rights, only maintainers can approve PRs. If you are interested in becoming a maintainer, please get in touch with us.
 
 ### Contribute as creator
 
-Everyone uses a fork, including provider developers and repository admins. Submit your changes from a feature branch in your fork. See the [Contribution Guidelines](./1-contribution-guidelines.mdx) for roles, reviews and E2E approval.
+Everyone uses a fork, including maintainers and repository admins. Submit your changes from a feature branch in your fork. See the [Contribution Guidelines](./1-contribution-guidelines.mdx) for roles, reviews and E2E approval.
 
 1. Fork the repository you want to contribute to and clone your fork
 2. Create a new branch from the original repository's latest `main`, e.g. `feat/addNewResourceXYZ`
@@ -86,7 +86,7 @@ Everyone uses a fork, including provider developers and repository admins. Submi
     - Reason for the contribution or change
     - Description of the feature and the use cases / solved requirements
     - Suitable reviewers for your change
-6. Your contribution will be reviewed (and hopefully approved) by the provider developers
+6. Your contribution will be reviewed (and hopefully approved) by the maintainers
 
 ## Bugs
 If you spot an error or misbehavior in any of the components, please report it using the **bug template available in the specific repository of the provider/helper/documentation.**
@@ -96,11 +96,11 @@ If you spot an error or misbehavior in any of the components, please report it u
 ### Bug flow
 1. **Create** a bug using the template
     1. Please use the built-in search to look for possible duplicates
-2. An owner of the repository, or its contributors, will **review** and provide feedback. Everyone is welcome to join the discussion and share their opinion.
+2. A maintainer will **review** and provide feedback. Everyone is welcome to join the discussion and share their opinion.
     1. *Valid*: Added to backlog or linked to existing bugs
     1. *Invalid*: Closed, open for discussion, reopen if applicable.
     1. *More feedback required*: The issue will stay open for some time and will have an `author-action-needed` label to indicate that more information is needed from the issue author to reach a conclusion.
-3. The task will be picked up by **a contributor** (_maybe even yourself_) and **merged into `main`**.
+3. The task will be picked up by **a contributor** (_maybe even yourself_) and **merged into `main`** by a maintainer.
 4. On completion, backlog items as well as GitHub issues will be marked as Done by the contributor.
 
 :::tip
@@ -115,11 +115,11 @@ If you believe **a feature is missing in shared components**, please do not hesi
 ### Feature Requests flow
 1. **Create** a feature request using the template provided in the specific repository of the provider/helper/documentation.
     1. Please use the built-in search to look for possible duplicates beforehand
-2. An owner of the repository, or its contributors, will **review** and provide feedback. Everyone is welcome to join the discussion and share their opinion.
+2. A maintainer will **review** and provide feedback. Everyone is welcome to join the discussion and share their opinion.
     1. *Valid*: Added to backlog or linked to existing issues
     1. *Invalid*: Closed, open for discussion, reopen if applicable.
     1. *More feedback required*: The issue will stay open for some time and will have an `author-action-needed` label to indicate that more information is needed from the issue author to reach a conclusion.
-3. The task will be picked up by **a contributor** (_maybe even yourself_) and **merged into `main`**.
+3. The task will be picked up by **a contributor** (_maybe even yourself_) and **merged into `main`** by a maintainer.
 4. On completion, backlog items as well as GitHub issues will be marked as Done by the contributor.
 
 ## Start a discussion
@@ -133,8 +133,8 @@ To keep discussions around providers, helpers, and other artifacts searchable an
 ## Bug fix
 If you want to **directly contribute a fix for a bug**, please follow the steps below:
 
-1. Comment on the bug to say you would like to work on it and ask a provider developer to assign it to you
-2. Ask a provider developer to move the issue to **"In Progress"** in the project board if applicable
+1. Comment on the bug to say you would like to work on it and ask a maintainer to assign it to you
+2. Ask a maintainer to move the issue to **"In Progress"** in the project board if applicable
 3. **Create a new branch in your fork** from the original repository's latest `main`, e.g. `fix/issue-123-description`
 4. Do the important work on your fix 🔧
 5. After finalizing your fix, push to your fork and create a `pull request` against the original repository's `main`
@@ -144,5 +144,5 @@ If you want to **directly contribute a fix for a bug**, please follow the steps 
     - Suitable reviewers for your change (feel free to reach out to us if you need help)
     - A reference to the original bug issue
 6. Check that your contribution meets the [**Definition of Done**](./5-code-release-publish.mdx#definition-of-done) and that all tests are **passing**
-7. After the merge, ask a provider developer to [create a release candidate](./5-code-release-publish.mdx#build-release-candidate) if needed
+7. After the merge, ask a maintainer to [create a release candidate](./5-code-release-publish.mdx#build-release-candidate) if needed
 8. Get in contact with the issue reporter to validate your fix 💬

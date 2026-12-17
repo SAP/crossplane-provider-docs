@@ -17,29 +17,29 @@ Provider documentation lives in the `docs/` directory of each provider repositor
 
 ## Roles
 
-Contributors open pull requests from their forks. Anyone can contribute.
+Contributors are anyone who contributes. They open pull requests from their forks.
 
-Provider developers maintain a repository. They review and merge pull requests, approve E2E runs and publish releases.
+Maintainers are contributors with write access. They review and merge pull requests, approve E2E runs and publish releases.
 
-Repository admins are provider developers who also review the CI, build and licensing files listed in the repository's `CODEOWNERS` and approve releases.
+Repository admins are maintainers who also own the CI, build and licensing files listed in the repository's `CODEOWNERS`, approve releases and create maintenance branches.
 
 ## Fork and open a pull request
 
-Everyone uses a fork, including provider developers and repository admins. The original repository blocks new branches, except protected maintenance branches (`release/*`) and branches created by automation.
+Everyone uses a fork, including maintainers and repository admins. The original repository blocks new branches, except protected maintenance branches (`release/*`) and branches created by automation.
 
 [Fork the repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo), create a branch from the latest `main`, push it to your fork and [open a pull request from the fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) against `main`. Describe what changed and why, and link the issue. Run the checks described in the repository's `README.md` before you push.
 
-GitHub may hold workflow runs of first-time contributors until a provider developer approves them. If your checks wait, ask in a PR comment.
+GitHub may hold workflow runs of first-time contributors until a maintainer approves them. If your checks wait, ask in a PR comment.
 
 ## E2E tests
 
-PRs that change only Markdown or MDX files skip E2E. For other changes, a provider developer reviews the code at the commit SHA shown in GitHub Actions and then approves the `pr-e2e-approval` environment. E2E then runs with the provider's test credentials for exactly that commit. Each new push needs a new approval.
+PRs that change only Markdown or MDX files skip E2E. For other changes, a maintainer reviews the code at the commit SHA shown in GitHub Actions and then approves the `pr-e2e-approval` environment. E2E then runs with the provider's test credentials for exactly that commit. Each new push needs a new approval.
 
 Contributors can't run CI E2E with their own credentials. To run E2E locally, follow the provider's `README.md`.
 
 ## Reviews and merge
 
-A provider developer merges once the branch is up to date with `main`, the required checks pass, the required reviews are in and all review conversations are resolved. The latest push needs approval from someone other than the person who pushed it, and a new push dismisses earlier approvals. Changes to files listed in `CODEOWNERS` also need a repository admin's review. Pull requests are squash-merged.
+A maintainer merges once the branch is up to date with `main`, the required checks pass, the required reviews are in and all review conversations are resolved. The latest push needs approval from someone other than the person who pushed it, and a new push dismisses earlier approvals. Changes to files listed in `CODEOWNERS` also need a repository admin's review. Pull requests are squash-merged.
 
 ## Releases
 
