@@ -8,7 +8,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 # Contribution Guidelines
 
-**Anyone is invited to contribute to the SAP Crossplane providers and their shared documentation.** You do not need organization membership to open a pull request from a fork.
+**Anyone is invited to contribute to the SAP Crossplane providers and their shared documentation.** Everyone uses a fork, including provider developers and repository admins.
 
 This page walks you through the essential steps to become an active contributor. The repository's [CONTRIBUTING.md](https://github.com/SAP/crossplane-provider-docs/blob/main/CONTRIBUTING.md) remains the source of truth for this documentation project. For provider code, follow that provider's own `README` and `CONTRIBUTING.md`.
 
@@ -16,7 +16,7 @@ This page walks you through the essential steps to become an active contributor.
 
 ### Features, fixes, and documentation
 
-Before implementing a change, open an issue in the relevant repository, describe the problem or improvement, and say you would like to work on it. Wait for maintainer feedback and claim an existing issue by commenting to avoid duplicate work.
+Before implementing a change, open an issue in the relevant repository, describe the problem or improvement, and say you would like to work on it. Wait for feedback from a maintainer and claim an existing issue by commenting to avoid duplicate work.
 
 Find provider repositories, issue trackers, and guidance on reporting bugs in [Solve Tickets](/docs/contribution/solve-tickets).
 
@@ -30,7 +30,7 @@ Using AI-generated code or content? Read the [SAP AI contribution guidelines](ht
 
 ## 2. Fork and create a feature branch
 
-Use a fork to contribute without needing write access to the original repository.
+Feature branches live in your fork. The original repository blocks new branches.
 
 1. [Fork the repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo) you want to change.
 2. Clone your fork, add the original repository as `upstream`, and create a feature branch from the latest `main`.
@@ -100,7 +100,7 @@ git commit -s -S -m "docs: clarify setup"
         <p>For this documentation site, run the same build as <a href="https://github.com/SAP/crossplane-provider-docs/blob/main/.github/workflows/test-build.yaml">the Test build workflow</a>:</p>
         <CodeBlock language="sh">{'git submodule update --init --recursive\nnpm ci\nnpm run build'}</CodeBlock>
         <p>Use <code>npm start</code> to preview your changes, including light and dark mode and narrow screens.</p>
-        For provider code, run that repository's documented tests and check the <a href="/docs/contribution/code-release-publish#definition-of-done">Definition of Done</a>. Ask a maintainer to create a release candidate when needed.
+        For provider code, run that repository's documented tests and check the <a href="/docs/contribution/code-release-publish#definition-of-done">Definition of Done</a>.
       </>,
     },
     {
@@ -128,15 +128,17 @@ git commit -s -S -m "docs: clarify setup"
     },
     {
       id: 'review',
-      title: 'Address feedback and get maintainer approval',
-      description: <>Respond to review feedback and request another review when ready. Maintainers handle merging and provider releases.</>,
+      title: 'Address feedback and get approval',
+      description: <>Respond to review feedback and request another review when ready. A provider developer merges once the requirements in the repository's <code>CONTRIBUTING.md</code> are met.</>,
     },
   ]}
 />
 
 :::warning Waiting for workflow approval?
 
-GitHub may require a maintainer to approve workflow runs from a fork, especially for first-time contributors. If your checks are waiting for approval, ask a maintainer in a PR comment. Do not request repository write access just to run checks.
+GitHub may require a provider developer to approve workflow runs from a fork, especially for first-time contributors. If your checks are waiting for approval, ask in a PR comment.
+
+In provider repositories, E2E tests run only after a provider developer approves `pr-e2e-approval` for your latest commit. Each new push needs a new approval. PRs that change only Markdown or MDX files skip E2E. Do not request repository write access just to run checks.
 
 :::
 
@@ -144,4 +146,4 @@ GitHub may require a maintainer to approve workflow runs from a fork, especially
 
 **You do not need organization or team membership to contribute through a fork.** Ask questions on the relevant issue or PR, or start a discussion in the target repository where available.
 
-For review permissions, administration, or release tasks, reach out to the repository maintainers. These responsibilities are separate from submitting a contribution.
+For review permissions, administration, or release tasks, reach out to the provider developers. These responsibilities are separate from submitting a contribution.
