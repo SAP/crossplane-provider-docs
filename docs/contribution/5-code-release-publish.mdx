@@ -33,7 +33,7 @@ Any resource or feature we ship should fulfill the following criteria, reflected
 
 Once your code changes are ready to be shipped, the next step is to create a release candidate.
 
-Provider releases are performed by Maintainers.
+Provider developers create release candidates and releases. They run only from `main` or a protected maintenance branch (`release/*`), so your change has to be merged first. A repository admin other than the requester approves the `release` environment before the image is published. See the `CONTRIBUTING.md` of the provider for details.
 
 To create a release candidate, please follow the steps below.
 
@@ -45,7 +45,7 @@ To create a release candidate, please follow the steps below.
 <div style={{maxWidth: "220px", margin: "0 auto"}}>
 ![Select `Publish Release Candidate`](/img/contribution/contribution_open_publish_release_candidate.png)
 </div>
-4. Select **Run workflow**, choose the branch you want to create the release candidate from, and click **Run workflow**
+4. Select **Run workflow**, choose `main` (or the maintenance branch), and click **Run workflow**
 ![Select `Publish Release Candidate`](/img/contribution/contribution_search_for_branch.png)
 5. Go back to the GitHub project start page and select the matching package in the **Packages** section on the right side (e.g. `crossplane-provider-btp`)
 <div style={{maxWidth: "220px", margin: "0 auto"}}>
