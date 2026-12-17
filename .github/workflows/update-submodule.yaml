@@ -52,7 +52,7 @@ jobs:
 
     steps:
       - name: Checkout docs repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           submodules: recursive
@@ -64,7 +64,7 @@ jobs:
 
       - name: Check for docs changes and update submodule
         id: check
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const provider = '${{ matrix.provider.name }}';
@@ -119,7 +119,7 @@ jobs:
 
       - name: Close existing open PR for this provider (if any)
         if: steps.check.outputs.needs_update == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const { data: prs } = await github.rest.pulls.list({
@@ -161,7 +161,7 @@ jobs:
       - name: Trigger test build and wait for result
         if: steps.check.outputs.needs_update == 'true'
         id: build
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const branchName = '${{ steps.check.outputs.branch_name }}';
@@ -219,7 +219,7 @@ jobs:
       - name: Open pull request
         if: steps.check.outputs.needs_update == 'true'
         id: open_pr
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const provider = '${{ matrix.provider.name }}';
