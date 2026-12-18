@@ -126,9 +126,32 @@ const config = {
             ],
           },
           {
-            href: 'https://github.com/SAP/crossplane-provider-docs',
-            label: 'GitHub',
+            type: 'dropdown',
             position: 'right',
+            className: 'header-github-link',
+            'aria-label': 'GitHub repositories',
+            items: [
+              {
+                href: 'https://github.com/SAP/crossplane-provider-btp',
+                label: 'crossplane-provider-btp',
+              },
+              {
+                href: 'https://github.com/SAP/crossplane-provider-hana',
+                label: 'crossplane-provider-hana',
+              },
+              {
+                href: 'https://github.com/SAP/crossplane-provider-cloudfoundry',
+                label: 'crossplane-provider-cloudfoundry',
+              },
+              {
+                href: 'https://github.com/SAP/xp-clifford',
+                label: 'xp-clifford',
+              },
+              {
+                href: 'https://github.com/SAP/crossplane-provider-docs',
+                label: 'This documentation',
+              },
+            ],
           },
         ],
       },
