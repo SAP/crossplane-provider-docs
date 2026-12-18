@@ -5,6 +5,7 @@ id: contribution-guidelines
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import Link from '@docusaurus/Link';
 
 # 🤝 Contribution Guidelines
 
@@ -25,6 +26,30 @@ Anyone can contribute to the SAP Crossplane providers and this documentation. Th
         <strong>{title}</strong>
         <small>{text}</small>
       </a>
+    </div>
+  ))}
+</div>
+
+## Provider-specific guides
+
+Each provider adds its own rules in its `CONTRIBUTING.md` and its background knowledge, such as architecture decisions and implementation patterns, in its Contribution Notes.
+
+<div className="row margin-top--md">
+  {[
+    ['crossplane-provider-btp', 'SAP BTP'],
+    ['crossplane-provider-cloudfoundry', 'Cloud Foundry'],
+    ['crossplane-provider-hana', 'SAP HANA'],
+  ].map(([repo, name]) => (
+    <div className="col col--4 margin-bottom--md" key={repo}>
+      <div className="card padding--md shadow--lw" style={{height: '100%'}}>
+        <small className="text--primary text--bold">PROVIDER</small>
+        <strong>{name}</strong>
+        <small className="margin-bottom--sm"><code>{repo}</code></small>
+        <div style={{display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: 'auto'}}>
+          <Link className="button button--primary button--sm" to={`/docs/${repo}/docs/contribution-notes/overview`}>Contribution Notes</Link>
+          <a className="button button--outline button--primary button--sm" href={`https://github.com/SAP/${repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>
+        </div>
+      </div>
     </div>
   ))}
 </div>
