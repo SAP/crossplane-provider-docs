@@ -1,0 +1,196 @@
+---
+sidebar_position: 1
+id: contribution-guidelines
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Link from '@docusaurus/Link';
+
+# 🤝 Contribution Guidelines
+
+Anyone can contribute to the SAP Crossplane providers and this documentation. These rules apply to every provider repository and to [crossplane-provider-docs](https://github.com/SAP/crossplane-provider-docs). The `CONTRIBUTING.md` of each repository adds only what is specific to it, for example E2E credentials, local test setup and maintenance branches.
+
+<div className="row margin-top--lg">
+  {[
+    ['before-you-start', '1', 'Before you start', 'Claim an issue and find the right repository.'],
+    ['fork', '2', 'Fork and branch', 'Work in your fork, branched from main.'],
+    ['sign', '3', 'Sign every commit', 'Unsigned commits block the merge.'],
+    ['open-pr', '4', 'Open a pull request', 'Describe the change and accept the DCO.'],
+    ['e2e', '5', 'E2E tests', 'A maintainer approves each run.'],
+    ['merge', '6', 'Reviews and merge', 'Approved, green, squash-merged.'],
+  ].map(([id, n, title, text]) => (
+    <div className="col col--4 margin-bottom--md" key={id}>
+      <a className="card padding--md shadow--lw" href={`#${id}`} style={{height: '100%', color: 'inherit', textDecoration: 'none'}}>
+        <small className="text--primary text--bold">STEP {n}</small>
+        <strong>{title}</strong>
+        <small>{text}</small>
+      </a>
+    </div>
+  ))}
+</div>
+
+## Provider-specific guides
+
+Each provider adds its own rules in its `CONTRIBUTING.md` and its background knowledge, such as architecture decisions and implementation patterns, in its Contribution Notes.
+
+<div className="row margin-top--md">
+  {[
+    ['crossplane-provider-btp', 'SAP BTP'],
+    ['crossplane-provider-cloudfoundry', 'Cloud Foundry'],
+    ['crossplane-provider-hana', 'SAP HANA'],
+  ].map(([repo, name]) => (
+    <div className="col col--4 margin-bottom--md" key={repo}>
+      <div className="card padding--md shadow--lw" style={{height: '100%'}}>
+        <small className="text--primary text--bold">PROVIDER</small>
+        <strong>{name}</strong>
+        <small className="margin-bottom--sm"><code>{repo}</code></small>
+        <div style={{display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: 'auto'}}>
+          <Link className="button button--primary button--sm" to={`/docs/${repo}/docs/contribution-notes/overview`}>Contribution Notes</Link>
+          <a className="button button--outline button--primary button--sm" href={`https://github.com/SAP/${repo}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+## Roles
+
+Each role includes the rights of the one above it.
+
+| Role | Who | Responsibilities |
+| --- | --- | --- |
+| **Contributor** | Anyone who contributes | Opens pull requests from their fork |
+| **Maintainer** | A contributor with write access | Reviews and merges pull requests, approves E2E runs, publishes releases |
+| **Repository admin** | A maintainer | Owns the CI, build and licensing files listed in the repository's `CODEOWNERS`, approves releases, creates maintenance branches |
+
+## 1. Before you start {#before-you-start}
+
+1. Open or claim an issue in the relevant repository, so work is not done twice. See [Solve Tickets](./4-solve-tickets.mdx).
+2. Follow the [SAP Open Source Code of Conduct](https://github.com/SAP/.github/blob/main/CODE_OF_CONDUCT.md) and, if you use AI tools, the [guidelines on AI-generated code](https://github.com/SAP/.github/blob/main/CONTRIBUTING_USING_GENAI.md).
+3. Find the right repository:
+
+   | You want to change | Change it in |
+   | --- | --- |
+   | Provider documentation | The `docs/` directory of the provider repository. This site pulls it in as Git submodules. |
+   | Shared guides and site code | This repository |
+
+## 2. Fork and create a branch {#fork}
+
+:::info Everyone uses a fork
+
+Everyone uses a fork, including maintainers and repository admins. The original repository blocks new branches, except maintenance branches created by repository admins and branches created by automation.
+
+:::
+
+1. Fork the repository and clone your fork.
+
+   <a className="button button--outline button--primary button--sm" href="https://docs.github.com/en/get-started/quickstart/fork-a-repo">Learn how to fork a repository</a>
+
+2. Create a branch from the latest `main` of the original repository.
+3. Make your changes and run the checks described in the repository's `README.md`.
+4. Push the branch to your fork.
+
+## 3. Sign every commit {#sign}
+
+:::warning Unsigned commits block the merge
+
+`main` and maintenance branches accept only signed commits. A pull request that contains an unsigned commit can't be merged, even though GitHub signs the final squash commit.
+
+:::
+
+1. Set up commit signature verification with an SSH, GPG or S/MIME key and add the key to your GitHub account.
+
+   <a className="button button--outline button--primary button--sm" href="https://docs.github.com/en/authentication/managing-commit-signature-verification">Learn how to set up commit signing</a>
+
+2. Sign your commits:
+
+   <Tabs groupId="signing">
+   <TabItem value="each" label="Sign each commit" default>
+
+   ```sh
+   git commit -S -m "docs: clarify setup"
+   ```
+
+   </TabItem>
+   <TabItem value="default" label="Sign by default">
+
+   ```sh
+   git config --global commit.gpgsign true
+   git commit -m "docs: clarify setup"
+   ```
+
+   </TabItem>
+   </Tabs>
+
+3. Use a [conventional commit](https://www.conventionalcommits.org/en/v1.0.0/#summary) message, and use the same format for the pull request title:
+
+   | Type | Example |
+   | --- | --- |
+   | `feat` | `feat: add a new resource` |
+   | `fix` | `fix: handle missing configuration` |
+   | `docs` | `docs: clarify setup` |
+
+4. Check that GitHub shows every commit of your pull request as **Verified**.
+
+Commits you create in the GitHub web interface are signed automatically.
+
+<details>
+<summary>Fix commits you already pushed unsigned</summary>
+
+Re-sign them and force-push to your fork. In this example `upstream` is the original repository:
+
+```sh
+git fetch upstream
+git rebase --exec 'git commit --amend --no-edit -S' upstream/main
+git push --force-with-lease
+```
+
+</details>
+
+## 4. Open a pull request {#open-pr}
+
+1. Open a pull request from your fork against `main`.
+
+   <a className="button button--outline button--primary button--sm" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork">Learn how to open a pull request from a fork</a>
+
+2. Describe what changed and why, and link the issue. You don't need to pick reviewers: GitHub requests the repository's maintainer team, plus repository admins for files listed in `CODEOWNERS`.
+3. On your first pull request, a bot asks you to accept the [Developer Certificate of Origin](https://developercertificate.org/). Accept it.
+4. Check the repository's `CONTRIBUTING.md` for further pull request requirements, for example labels.
+5. Wait for the checks and fix any that fail.
+
+:::tip Checks waiting?
+
+GitHub may hold workflow runs of first-time contributors until a maintainer approves them. If your checks wait, ask in a PR comment.
+
+:::
+
+## 5. E2E tests {#e2e}
+
+| Your change | E2E |
+| --- | --- |
+| Only Markdown or MDX files | Skipped |
+| Anything else | Runs after a maintainer approves it |
+
+A maintainer reviews the code at the commit SHA shown in GitHub Actions and then approves the `pr-e2e-approval` environment. E2E then runs with the provider's test credentials for exactly that commit. Each new push needs a new approval.
+
+:::note
+
+Contributors can't run CI E2E with their own credentials. To run E2E locally, follow the provider's `README.md`.
+
+:::
+
+## 6. Reviews and merge {#merge}
+
+A maintainer merges once:
+
+- the branch is up to date with `main`
+- the required checks pass
+- the required reviews are in
+- all review conversations are resolved
+
+The latest push needs approval from someone other than the person who pushed it, and a new push dismisses earlier approvals. Changes to files listed in `CODEOWNERS` also need a repository admin's review. Pull requests are squash-merged.
+
+## Releases
+
+Release candidates and releases run only from `main` or a protected maintenance branch, so your change has to be merged first. A repository admin other than the requester approves the `release` environment before anything is published. See [Build, Release & Publish](./5-code-release-publish.mdx).

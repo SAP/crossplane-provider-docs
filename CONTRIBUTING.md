@@ -22,7 +22,7 @@ Should you wish to work on an issue, please claim it first by commenting on the 
 
 If you have questions about one of the issues, please comment on them, and one of the maintainers will clarify.
 
-Fork `SAP/crossplane-provider-docs` and create a topic branch in your fork. Everyone uses a fork, including provider developers and repository admins. Commit your change, push the branch to your fork and open a pull request against `main` in `SAP/crossplane-provider-docs`.
+Fork `SAP/crossplane-provider-docs` and create a topic branch in your fork. Commit your change, push the branch to your fork and open a pull request against `main` in `SAP/crossplane-provider-docs`.
 
 ## Contributing Code or Documentation
 
@@ -34,17 +34,13 @@ The following rule governs code contributions:
 * Due to legal reasons, contributors will be asked to accept a Developer Certificate of Origin (DCO) when they create the first pull request to this project. This happens in an automated fashion during the submission process. SAP uses [the standard DCO text of the Linux Foundation](https://developercertificate.org/).
 * Contributions must follow our [guidelines on AI-generated code](https://github.com/SAP/.github/blob/main/CONTRIBUTING_USING_GENAI.md) in case you are using such tools.
 
-## Roles
+## Differences in this repository
 
-- Contributors open pull requests from their forks. Anyone can contribute.
-- Provider developers review and merge pull requests.
-- Repository admins are provider developers who also own the CI and build files listed in [CODEOWNERS](.github/CODEOWNERS).
+Roles, the fork-only workflow, reviews and merge follow the shared [Contribution Guidelines](https://sap.github.io/crossplane-provider-docs/docs/contribution/contribution-guidelines). This repository adds the following.
 
-## Pull request checks and reviews
+There are no E2E tests and no releases. The required check is `Test build`, which runs `npm ci` and `npm run build`. The site deploys to GitHub Pages from `main`.
 
-A provider developer can merge once the branch is up to date, `Test build` passes and the required PR reviews are in. The latest reviewable push needs approval from someone other than the person who pushed it. Changes to files listed in [CODEOWNERS](.github/CODEOWNERS) also need review from a repository admin.
-
-Provider docs are pulled in as submodules. Change them in the provider repository. A daily workflow opens `chore/update-*` pull requests here that bump the submodules, and they go through the same reviews and checks.
+Provider docs are pulled in as submodules. Change them in the provider repository. A daily workflow opens `chore/update-*` pull requests here that bump the submodules. They go through the same reviews and checks.
 
 ## Issues and Planning
 

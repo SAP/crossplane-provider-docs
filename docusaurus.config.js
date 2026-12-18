@@ -83,12 +83,12 @@ const config = {
           {
             to: '/docs/get-started/understand-providers',
             position: 'left',
-            label: 'Get started',
+            label: 'Introduction',
           },
           {
-            to: '/docs/crossplane-provider-hana/docs/end-user-guides/hana',
+            to: '/docs/contribution/contribution-guidelines',
             position: 'left',
-            label: 'SAP HANA',
+            label: 'Contribute',
           },
           {
             to: '/docs/crossplane-provider-btp/docs/end-user-guides/btp',
@@ -98,12 +98,12 @@ const config = {
           {
             to: '/docs/crossplane-provider-cloudfoundry/docs/end-user-guides/cloudfoundry',
             position: 'left',
-            label: 'CloudFoundry',
+            label: 'Cloud Foundry',
           },
           {
-            to: '/docs/get-started/understand-providers',
+            to: '/docs/crossplane-provider-hana/docs/end-user-guides/hana',
             position: 'left',
-            label: 'Contribute',
+            label: 'SAP HANA',
           },
           {
             type: 'dropdown',
@@ -116,19 +116,42 @@ const config = {
                 label: 'crossplane-provider-btp',
               },
               {
-                href: 'https://doc.crds.dev/github.com/SAP/crossplane-provider-hana',
-                label: 'crossplane-provider-hana',
-              },
-              {
                 href: 'https://doc.crds.dev/github.com/SAP/crossplane-provider-cloudfoundry',
                 label: 'crossplane-provider-cloudfoundry',
+              },
+              {
+                href: 'https://doc.crds.dev/github.com/SAP/crossplane-provider-hana',
+                label: 'crossplane-provider-hana',
               },
             ],
           },
           {
-            href: 'https://github.com/SAP/crossplane-provider-docs',
-            label: 'GitHub',
+            type: 'dropdown',
             position: 'right',
+            className: 'header-github-link',
+            'aria-label': 'GitHub repositories',
+            items: [
+              {
+                href: 'https://github.com/SAP/crossplane-provider-btp',
+                label: 'crossplane-provider-btp',
+              },
+              {
+                href: 'https://github.com/SAP/crossplane-provider-cloudfoundry',
+                label: 'crossplane-provider-cloudfoundry',
+              },
+              {
+                href: 'https://github.com/SAP/crossplane-provider-hana',
+                label: 'crossplane-provider-hana',
+              },
+              {
+                href: 'https://github.com/SAP/xp-clifford',
+                label: 'xp-clifford',
+              },
+              {
+                href: 'https://github.com/SAP/crossplane-provider-docs',
+                label: 'This documentation',
+              },
+            ],
           },
         ],
       },
@@ -140,19 +163,19 @@ const config = {
             items: [
               {
                 label: 'Contribution',
-                to: '/docs/get-started/understand-providers',
+                to: '/docs/contribution/contribution-guidelines',
               },
               {
                 label: 'crossplane-provider-btp',
                 to: '/docs/crossplane-provider-btp/docs/end-user-guides/btp',
               },
               {
-                label: 'crossplane-provider-hana',
-                to: '/docs/crossplane-provider-hana/docs/end-user-guides/hana',
-              },
-              {
                 label: 'crossplane-provider-cloudfoundry',
                 to: '/docs/crossplane-provider-cloudfoundry/docs/end-user-guides/cloudfoundry',
+              },
+              {
+                label: 'crossplane-provider-hana',
+                to: '/docs/crossplane-provider-hana/docs/end-user-guides/hana',
               },
               {
                 label: 'xp-clifford',
