@@ -116,12 +116,12 @@ const config = {
                 label: 'crossplane-provider-btp',
               },
               {
-                href: 'https://doc.crds.dev/github.com/SAP/crossplane-provider-hana',
-                label: 'crossplane-provider-hana',
-              },
-              {
                 href: 'https://doc.crds.dev/github.com/SAP/crossplane-provider-cloudfoundry',
                 label: 'crossplane-provider-cloudfoundry',
+              },
+              {
+                href: 'https://doc.crds.dev/github.com/SAP/crossplane-provider-hana',
+                label: 'crossplane-provider-hana',
               },
             ],
           },
@@ -136,12 +136,12 @@ const config = {
                 label: 'crossplane-provider-btp',
               },
               {
-                href: 'https://github.com/SAP/crossplane-provider-hana',
-                label: 'crossplane-provider-hana',
-              },
-              {
                 href: 'https://github.com/SAP/crossplane-provider-cloudfoundry',
                 label: 'crossplane-provider-cloudfoundry',
+              },
+              {
+                href: 'https://github.com/SAP/crossplane-provider-hana',
+                label: 'crossplane-provider-hana',
               },
               {
                 href: 'https://github.com/SAP/xp-clifford',
