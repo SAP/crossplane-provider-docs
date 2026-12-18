@@ -99,7 +99,7 @@ jobs:
 
             // 5. Check if any changed file is under docs/
             const docFiles = comparison.files?.filter(f => f.filename.startsWith('docs/')) ?? [];
-            console.log(`Doc files changed: ${docFiles.map(f => f.filename).join(', ') || 'none'}`);
+            console.log(`Doc files changed: ${JSON.stringify(docFiles.map(f => f.filename))}`);
 
             if (docFiles.length === 0) {
               console.log('No docs/** files changed between commits, skipping PR.');
@@ -114,7 +114,7 @@ jobs:
             core.setOutput('remote_sha', remoteSha);
             core.setOutput('short_sha', shortSha);
             core.setOutput('branch_name', branchName);
-            core.setOutput('doc_files', docFiles.map(f => f.filename).join('\n'));
+            core.setOutput('doc_files', JSON.stringify(docFiles.map(f => f.filename)));
             console.log(`Docs changed! Will update submodule to ${remoteSha}`);
 
       - name: Close existing open PR for this provider (if any)
@@ -220,16 +220,31 @@ jobs:
         if: steps.check.outputs.needs_update == 'true'
         id: open_pr
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        env:
+          PROVIDER: ${{ matrix.provider.name }}
+          PROVIDER_REPO: ${{ matrix.provider.repo }}
+          REMOTE_SHA: ${{ steps.check.outputs.remote_sha }}
+          SHORT_SHA: ${{ steps.check.outputs.short_sha }}
+          BRANCH_NAME: ${{ steps.check.outputs.branch_name }}
+          DOC_FILES: ${{ steps.check.outputs.doc_files }}
+          CONCLUSION: ${{ steps.build.outputs.conclusion }}
+          RUN_URL: ${{ steps.build.outputs.run_url }}
         with:
           script: |
-            const provider = '${{ matrix.provider.name }}';
-            const providerRepo = '${{ matrix.provider.repo }}';
-            const sha = '${{ steps.check.outputs.remote_sha }}';
-            const shortSha = '${{ steps.check.outputs.short_sha }}';
-            const branchName = '${{ steps.check.outputs.branch_name }}';
-            const docFiles = `${{ steps.check.outputs.doc_files }}`;
-            const conclusion = '${{ steps.build.outputs.conclusion }}';
-            const runUrl = '${{ steps.build.outputs.run_url }}';
+            // Values come in through env, never through expression interpolation:
+            // file names originate in other repos and must not become source code.
+            const {
+              PROVIDER: provider,
+              PROVIDER_REPO: providerRepo,
+              REMOTE_SHA: sha,
+              SHORT_SHA: shortSha,
+              BRANCH_NAME: branchName,
+              CONCLUSION: conclusion,
+              RUN_URL: runUrl,
+            } = process.env;
+            // Backticks and control characters would break out of the Markdown code span.
+            const docFiles = JSON.parse(process.env.DOC_FILES)
+              .map(f => f.replace(/[`\x00-\x1f\x7f]/g, '?'));
 
             const statusIcon = conclusion === 'success' ? '✅ passed'
               : conclusion === 'failure' ? '❌ failed'
@@ -247,7 +262,7 @@ jobs:
                 `This PR updates the \`${provider}\` submodule to commit [\`${shortSha}\`](https://github.com/${providerRepo}/commit/${sha}).`,
                 ``,
                 `**Changed doc files:**`,
-                docFiles.split('\n').map(f => `- \`${f}\``).join('\n'),
+                docFiles.map(f => `- \`${f}\``).join('\n'),
                 ``,
                 `## Test results`,
                 ``,
